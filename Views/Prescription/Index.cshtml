@@ -1,0 +1,57 @@
+@model PrescriptionViewModel
+@{
+    ViewData["Title"] = "Prescribe";
+}
+
+<h1>New Prescription</h1>
+
+@if (Model.StatusMessage != null)
+{
+    <div class="alert alert-info">@Model.StatusMessage</div>
+}
+
+<!-- ================================================================
+     STEP 1 – Select patient
+     TODO: a form (method="get") with a dropdown of Model.Patients.
+     Show hospital number, name, gender and pregnancy status of
+     Model.SelectedPatient once chosen.
+     ================================================================ -->
+<section class="card">
+    <h2>1. Patient</h2>
+    <p class="todo">TODO: patient selection</p>
+</section>
+
+<!-- ================================================================
+     STEP 2 – Search and select medication
+     TODO: a search box, a list of Model.SearchResults, and a way to
+     choose one. Show name, category, pregnancy status, safety message
+     and information source of Model.SelectedMedication.
+     ================================================================ -->
+<section class="card">
+    <h2>2. Medication</h2>
+    <p class="todo">TODO: medication search and selection</p>
+</section>
+
+<!-- ================================================================
+     STEP 3 – Pregnancy safety alert
+     TODO: show Model.AlertMessage, styled by Model.AlertLevel.
+     CSS classes ready in site.css:
+       alert-danger  (Warning)
+       alert-warning (Caution)
+       alert-info    (No warning recorded)
+       alert-unknown (Unknown – verify clinically)
+     ================================================================ -->
+<section class="card">
+    <h2>3. Safety check</h2>
+    <p class="todo">TODO: pregnancy safety alert</p>
+</section>
+
+<!-- ================================================================
+     STEP 4 – Review and save
+     TODO: a form (method="post") with doctor name, dosage and
+     instructions, posting to a Save action. Use the form tag helper (asp-action="Save"), which adds the anti-forgery token.
+     ================================================================ -->
+<section class="card">
+    <h2>4. Review &amp; save</h2>
+    <p class="todo">TODO: prescription review and saving</p>
+</section>
