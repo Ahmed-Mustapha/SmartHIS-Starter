@@ -1,0 +1,34 @@
+@{
+    ViewData["Title"] = "Home";
+    var connected = ViewBag.Connected == true;
+    string? error = ViewBag.Error;
+}
+
+<h1>Smart HIS – Starter Project</h1>
+<p class="muted">Select a patient, prescribe a medication and check pregnancy-related safety information before saving.</p>
+
+<section class="card">
+    <h2>Setup check</h2>
+    @if (connected && error == null)
+    {
+        <p class="ok">✔ Connected to PostgreSQL.</p>
+        <table class="table">
+            <tr><th>Patients</th><td>@ViewBag.PatientCount</td></tr>
+            <tr><th>Medications</th><td>@ViewBag.MedicationCount</td></tr>
+            <tr><th>Prescriptions</th><td>@ViewBag.PrescriptionCount</td></tr>
+        </table>
+        <p>You are ready. Open <a asp-controller="Prescription" asp-action="Index">Prescribe</a> to start.</p>
+    }
+    else
+    {
+        <p class="bad">✘ Database not ready.</p>
+        @if (error != null)
+        {
+            <pre class="error">@error</pre>
+        }
+        <ol>
+            <li>In the terminal, reload the database: <code>psql -f database/smarthis_setup.sql</code></li>
+            <li>Stop the app (Ctrl+C), run <code>dotnet run</code> again, then refresh this page.</li>
+        </ol>
+    }
+</section>
