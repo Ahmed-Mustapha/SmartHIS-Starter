@@ -1,0 +1,23 @@
+{
+  "name": "Smart HIS (.NET 8 + PostgreSQL 16)",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "app",
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+
+  "forwardPorts": [5000],
+  "portsAttributes": {
+    "5000": { "label": "Smart HIS", "onAutoForward": "openPreview" }
+  },
+
+  "postCreateCommand": "sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client && dotnet restore",
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-dotnettools.csharp",
+        "GitHub.copilot",
+        "GitHub.copilot-chat"
+      ]
+    }
+  }
+}

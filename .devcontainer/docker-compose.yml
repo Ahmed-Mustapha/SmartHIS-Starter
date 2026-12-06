@@ -1,0 +1,32 @@
+# Local development containers for GitHub Codespaces.
+# The PostgreSQL password below is for this throwaway, private dev container only.
+# The C# code still reads it from environment variables, never from source code.
+services:
+  app:
+    image: mcr.microsoft.com/devcontainers/dotnet:1-8.0
+    volumes:
+      - ../..:/workspaces:cached
+    command: sleep infinity
+    network_mode: service:db
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      PGHOST: localhost
+      PGPORT: "5432"
+      PGDATABASE: smarthis
+      PGUSER: postgres
+      PGPASSWORD: postgres
+
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: smarthis
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      # Runs automatically the first time the database is created.
+      - ../database/smarthis_setup.sql:/docker-entrypoint-initdb.d/01-smarthis_setup.sql:ro
+
+volumes:
+  pgdata:
